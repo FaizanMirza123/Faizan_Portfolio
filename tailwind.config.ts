@@ -19,10 +19,21 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+        sans: ['"Geist Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"Geist Mono Variable"', "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
         navy: "#1A1F2C",
         electric: "#0EA5E9",
         'electric-dark': "#0284c7",
+        ink: { DEFAULT: "#060A17", 2: "#0B1230", 3: "#121A3D" },
+        moon: "#E9EDF7",
+        fog: "#8C95B2",
+        mint: "#00FFAA",
+        volt: "#00AAFF",
+        coral: "#FF3C6E",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

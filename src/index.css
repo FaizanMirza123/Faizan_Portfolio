@@ -1,125 +1,430 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border selection:bg-electric/20 selection:text-electric;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
-    scroll-behavior: smooth;
+    --background: 226 59% 6%;
+    --foreground: 224 46% 94%;
+    --card: 228 50% 11%;
+    --card-foreground: 224 46% 94%;
+    --popover: 228 50% 11%;
+    --popover-foreground: 224 46% 94%;
+    --primary: 224 46% 94%;
+    --primary-foreground: 226 59% 6%;
+    --secondary: 228 35% 16%;
+    --secondary-foreground: 224 46% 94%;
+    --muted: 228 30% 16%;
+    --muted-foreground: 226 19% 62%;
+    --accent: 228 35% 16%;
+    --accent-foreground: 224 46% 94%;
+    --destructive: 346 100% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 30% 20%;
+    --input: 228 30% 20%;
+    --ring: 157 100% 50%;
+    --radius: 0.75rem;
   }
 
   html {
-    @apply scroll-smooth;
+    background-color: #060a17;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink font-sans text-moon antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  ::selection {
+    background: rgba(0, 170, 255, 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00ffaa;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-br from-electric via-electric to-blue-600 bg-clip-text text-transparent;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
   }
 
-  .bg-gradient {
-    @apply bg-gradient-to-br from-navy via-navy to-black;
+  .section {
+    @apply relative py-28 md:py-40;
+  }
+
+  .h2 {
+    @apply font-display text-[clamp(2.9rem,6.5vw,5rem)] leading-[0.95] tracking-[-0.01em] text-moon;
+  }
+
+  .h3 {
+    @apply font-display text-[1.9rem] leading-tight text-moon md:text-[2.2rem];
+  }
+
+  .lead {
+    @apply mt-6 max-w-[38rem] text-[1.1875rem] leading-relaxed text-moon/85;
+  }
+
+  .link {
+    @apply text-moon underline decoration-white/25 underline-offset-[6px] transition-colors hover:decoration-mint;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-moon px-6 py-3 text-[0.95rem] font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-[0.95rem] font-medium text-moon transition-colors hover:border-white/50 hover:bg-white/5;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-moon px-4 py-2 text-sm text-ink transition-transform focus:translate-y-0;
+  }
+
+  .role-option {
+    @apply block cursor-pointer rounded-xl border border-white/15 bg-ink/50 p-4 backdrop-blur-sm transition-colors hover:border-white/30;
+  }
+
+  .role-option.is-active {
+    border-color: rgba(0, 255, 170, 0.7);
+    background: rgba(0, 255, 170, 0.06);
+    box-shadow: 0 0 0 1px rgba(0, 255, 170, 0.25), 0 10px 40px -20px rgba(0, 255, 170, 0.6);
+  }
+
+  .role-option:has(:focus-visible) {
+    outline: 2px solid #00ffaa;
+    outline-offset: 3px;
+  }
+
+  .terminal {
+    @apply rounded-xl border border-white/10 bg-black/45 p-5 font-mono text-[0.85rem] leading-7 text-moon/90 backdrop-blur-md;
   }
 }
 
-#root {
-  max-width: 100%;
+/* Background scene: CSS glow, the WebGL canvas, then a veil that keeps text readable. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scene-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 50% at 72% 42%, rgba(0, 170, 255, 0.12), transparent 70%),
+    radial-gradient(40% 40% at 88% 85%, rgba(255, 60, 110, 0.08), transparent 70%),
+    radial-gradient(60% 55% at 12% 8%, rgba(0, 255, 170, 0.06), transparent 70%),
+    linear-gradient(180deg, #060a17 0%, #0a1230 100%);
+}
+
+.scene-canvas,
+.scene-canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scene-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 10, 23, 0.82) 0%, rgba(6, 10, 23, 0.55) 38%, rgba(6, 10, 23, 0) 62%);
+}
+
+@media (max-width: 767px) {
+  .scene-veil {
+    background: rgba(6, 10, 23, 0.4);
+  }
+}
+
+/* The one orchestrated moment: the name and intro rise in while the points fall into the sphere. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+}
+
+.tilt {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1),
+    background-color 0.35s;
+}
+
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(0, 255, 170, 0.09), transparent 55%);
+}
+
+.tilt:hover::after {
+  opacity: 1;
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.term-line {
+  opacity: 0;
+  animation: type-in 0.35s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .term-line {
+    animation: none;
+    opacity: 1;
+  }
+  .tilt {
+    transform: none;
+  }
+}
+
+/* CV: an A4 sheet on screen, and clean A4 pages when printed or saved as PDF. */
+.cv-screen {
+  min-height: 100vh;
+  background: #0a1230;
+}
+
+.cv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 10, 23, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.cv-stage {
+  padding: 28px 16px 72px;
+}
+
+.cv-scale {
+  overflow: hidden;
+}
+
+.cv-scale-inner {
+  width: max-content;
+  transform-origin: top left;
+}
+
+.cv-paper {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 12mm 14mm;
+  background: #fff;
+  color: #172033;
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.36;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.cv-paper a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv-header {
+  margin-bottom: 2mm;
+}
+
+.cv-name {
+  margin: 0 0 1.2mm;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 27pt;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #0b1a3a;
+}
+
+.cv-headline {
+  margin: 0 0 1.2mm;
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: #0b6e78;
+}
+
+.cv-contact {
   margin: 0;
-  padding: 0;
-  text-align: left;
+  font-size: 8.6pt;
+  color: #3d4a63;
+}
+
+.cv-sep {
+  color: #9aa3b5;
+}
+
+.cv-section {
+  margin-top: 2.5mm;
+}
+
+.cv-h2 {
+  margin: 0 0 1.4mm;
+  padding-bottom: 0.7mm;
+  border-bottom: 0.6pt solid #c9d1e0;
+  font-size: 9.9pt;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #0b1a3a;
+  break-after: avoid;
+}
+
+.cv-entry {
+  margin-bottom: 1.6mm;
+  break-inside: avoid;
+}
+
+.cv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4mm;
+}
+
+.cv-title {
+  margin: 0;
+}
+
+.cv-title strong {
+  font-weight: 600;
+  color: #0b1a3a;
+}
+
+.cv-date {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 8.6pt;
+  font-variant-numeric: tabular-nums;
+  color: #3d4a63;
+}
+
+.cv-sub {
+  margin: 0.2mm 0 0;
+  font-size: 8.6pt;
+  color: #556179;
+}
+
+.cv-list {
+  margin: 0.7mm 0 0;
+  padding-left: 4mm;
+  list-style: disc;
+}
+
+.cv-list li {
+  margin: 0.25mm 0;
+  padding-left: 0.6mm;
+}
+
+.cv-list li::marker {
+  color: #7b879c;
+}
+
+.cv-list-tight li {
+  margin: 0.1mm 0;
+}
+
+.cv-p {
+  margin: 0;
+}
+
+.cv-edu {
+  margin-top: 0.5mm;
+}
+
+.cv-skill {
+  margin: 0.3mm 0;
+}
+
+@page {
+  size: A4;
+  margin: 10mm 13mm;
+}
+
+@media print {
+  :root,
+  html {
+    color-scheme: light;
+  }
+  html,
+  body,
+  .cv-screen {
+    background: #fff !important;
+  }
+  .scene,
+  .cv-toolbar {
+    display: none !important;
+  }
+  .cv-stage {
+    padding: 0;
+  }
+  .cv-scale {
+    height: auto !important;
+    overflow: visible;
+  }
+  .cv-scale-inner {
+    width: auto;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .cv-paper {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    box-shadow: none;
+  }
 }

@@ -1,0 +1,9 @@
+{
+  "default": "fullstack",
+  "files": {
+    "research": "Faizan_Saleh_CV_Research.pdf",
+    "ai": "Faizan_Saleh_CV_AI_Engineer.pdf",
+    "backend": "Faizan_Saleh_CV_Backend.pdf",
+    "fullstack": "Faizan_Saleh_CV_Full_Stack.pdf"
+  }
+}
